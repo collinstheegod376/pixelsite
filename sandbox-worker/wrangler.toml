@@ -1,0 +1,7 @@
+name = "pixelsite-play"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Point this to your deployed Next.js Vercel app URL (e.g. https://pixelsite.vercel.app)
+MAIN_APP_ORIGIN = "https://pixelsite.vercel.app"

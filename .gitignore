@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.next-prod/
+out/
+.env
+.env*.local
+.data/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+sandbox-worker/.wrangler/

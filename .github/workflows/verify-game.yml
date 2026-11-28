@@ -1,0 +1,32 @@
+name: Headless Game Verification & FPS Check
+
+on:
+  repository_dispatch:
+    types: [verify_game_build]
+  workflow_dispatch:
+    inputs:
+      coin_mint:
+        description: 'Coin mint or slug to verify'
+        required: true
+      version:
+        description: 'Build version number'
+        required: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run 5-second throttled mobile FPS & sandbox check
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          COIN_MINT: ${{ github.event.client_payload.coin_mint || inputs.coin_mint }}
+          BUILD_VERSION: ${{ github.event.client_payload.version || inputs.version }}
+        run: node scripts/playwright-verify.mjs
